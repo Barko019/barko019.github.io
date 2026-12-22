@@ -24,6 +24,20 @@
       "ativo": true
     },
     {
+      "tipo": "youtube",
+      "titulo": "YouTube",
+      "sub": "@19barko · vídeos e cortes",
+      "url": "https://www.youtube.com/@19barko",
+      "ativo": true
+    },
+    {
+      "tipo": "tiktok",
+      "titulo": "TikTok",
+      "sub": "@barkop.19 · cortes",
+      "url": "https://www.tiktok.com/@barkop.19",
+      "ativo": true
+    },
+    {
       "tipo": "twitch",
       "titulo": "Twitch",
       "sub": "twitch.tv/19barko · lives",
@@ -45,25 +59,11 @@
       "ativo": true
     },
     {
-      "tipo": "youtube",
-      "titulo": "YouTube",
-      "sub": "@19barko · vídeos e cortes",
-      "url": "https://www.youtube.com/@19barko",
-      "ativo": true
-    },
-    {
-      "tipo": "tiktok",
-      "titulo": "TikTok",
-      "sub": "@barkop.19 · cortes",
-      "url": "https://www.tiktok.com/@barkop.19",
-      "ativo": true
-    },
-    {
       "tipo": "instagram",
       "titulo": "Instagram",
       "sub": "@19barko",
       "url": "https://instagram.com/19barko",
-      "ativo": true
+      "ativo": false
     }
   ]
 }
