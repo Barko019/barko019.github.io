@@ -14,9 +14,11 @@
     /* entrada padrão: blur 14px -> 0, escala .92 -> 1, sobe 24px */
     in(el, { y = 24, x = 0, scale = .92, blur = 14, dur = 650, delay = 0, sound } = {}) {
       if (sound) setTimeout(() => S(sound), delay);
-      return anim(el, [
+      /* ao terminar, solta a animação (senão ela trava hover/arrasto) e deixa só opacity 1 */
+      const a = el.animate([
         { opacity: 0, filter: `blur(${blur}px)`, transform: `translate(${x}px,${y}px) scale(${scale})` },
-        { opacity: 1, filter: 'blur(0px)', transform: 'none' }], { duration: dur, delay, easing: E.out });
+        { opacity: 1, filter: 'blur(0px)', transform: 'none' }], { duration: dur, delay, easing: E.out, fill: 'both' });
+      return a.finished.then(() => { el.style.opacity = '1'; a.cancel(); });
     },
     out(el, { y = -16, scale = .96, blur = 12, dur = 380, delay = 0 } = {}) {
       return anim(el, [{ opacity: 1, filter: 'blur(0)', transform: 'none' },
