@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barko19 — links</title>
+<meta name="description" content="Todos os links do Barko19: Kick, Twitch, YouTube, TikTok, Instagram, Discord e LivePix.">
+<meta name="theme-color" content="#07080a">
+<meta property="og:title" content="Barko19 — links">
+<meta property="og:description" content="Lives de jogos variados e resenha diária. Todos os links num lugar só.">
+<meta property="og:image" content="https://barko019.github.io/img/fundo_h.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="img/logo.png" as="image">
+<link rel="stylesheet" href="kit/motion-kit.css">
+<style>
+  :root { --bg: #07080a; --card: rgba(14,16,14,.62); --line: rgba(255,255,255,.1); --txt: #f4f6f4; --mut: #a3aaa3; --scroll: 0; }
+  html { background: var(--bg); }
+  body.mk { background: transparent; color: var(--txt); min-height: 100svh; overflow-x: hidden; }
+
+  /* fundo: o boneco animado; desfoca e escurece conforme rola */
+  .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--bg); }
+  .bg video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
+    transform: scale(calc(1.04 + var(--scroll) * .06)); filter: blur(calc(var(--scroll) * 10px)) saturate(1.05);
+    opacity: 0; transition: opacity 1.2s ease; }
+  .bg video.ok { opacity: 1; }
+  .bg::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(7,8,10,.55) 0%, rgba(7,8,10,.05) 22%, rgba(7,8,10,.1) 45%, rgba(7,8,10,.85) 68%, var(--bg) 82%),
+      rgba(7,8,10, calc(var(--scroll) * .55)); }
+  @media (min-aspect-ratio: 1/1) {
+    .bg video { object-position: 50% 35%; }
+    .bg::after { background: linear-gradient(90deg, rgba(7,8,10,.05) 0%, rgba(7,8,10,.15) 40%, rgba(7,8,10,.78) 58%, rgba(7,8,10,.88) 100%), rgba(7,8,10, calc(var(--scroll) * .3)); }
+    body.mk main { margin: 0 max(5vw, calc(50vw - 620px)) 0 auto; }
+  }
+
+  main { position: relative; z-index: 2; width: min(460px, 100%); margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 18px 40px;
+    display: flex; flex-direction: column; align-items: center; }
+  .logo-wrap { position: relative; width: min(290px, 78%); margin: 6px 0 0; cursor: pointer; opacity: 0; }
+  .logo-wrap img { width: 100%; display: block; filter: drop-shadow(0 6px 24px rgba(0,0,0,.75)); user-select: none; -webkit-user-drag: none; }
+  .logo-wrap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.6) 50%, transparent 60%);
+    -webkit-mask: url(img/logo.png) center/contain no-repeat; mask: url(img/logo.png) center/contain no-repeat; background-size: 250% 100%; background-position: 150% 0;
+    animation: shine 5s 2.2s ease-in-out infinite; }
+  @keyframes shine { 0%, 70% { background-position: 150% 0; } 100% { background-position: -60% 0; } }
+
+  /* espaço para o boneco aparecer no celular */
+  .hero-gap { height: 44svh; width: 100%; }
+  @media (min-aspect-ratio: 1/1) { .hero-gap { height: 18px; } }
+  .tag { color: #e9ece9; font-size: 15px; font-weight: 600; text-align: center; margin: 0 0 16px; min-height: 1.2em; text-shadow: 0 2px 12px rgba(0,0,0,.9); }
+  .live { display: none; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,45,45,.18); border: 1px solid rgba(255,45,45,.5);
+    color: #ff7a7a; font: 800 12px/1 var(--mk-font); letter-spacing: .08em; margin: 0 0 16px; text-decoration: none; backdrop-filter: blur(10px); }
+  .live.on { display: inline-flex; }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: #ff3b3b; animation: livep 1.4s infinite; }
+  @keyframes livep { 0% { box-shadow: 0 0 0 0 rgba(255,59,59,.7); } 70%, 100% { box-shadow: 0 0 0 9px rgba(255,59,59,0); } }
+
+  .links { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .links > * { opacity: 0; }
+
+  /* link comum */
+  .lk { --c: #fff; position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 20px; text-decoration: none; color: var(--txt);
+    background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    transition: border-color .35s var(--ease-out), box-shadow .35s var(--ease-out), transform .35s var(--ease-spring), background .35s; }
+  .lk:hover, .lk:focus-visible { border-color: color-mix(in srgb, var(--c) 70%, transparent); background: color-mix(in srgb, var(--c) 10%, rgba(14,16,14,.7));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 12px 36px color-mix(in srgb, var(--c) 25%, transparent); transform: translateY(-3px); outline: none; }
+  .lk .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; background: rgba(0,0,0,.5);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent), 0 0 18px color-mix(in srgb, var(--c) 30%, transparent); }
+  .lk .ico svg { width: 26px; height: 26px; }
+  .n { font: 700 16.5px/1.15 var(--mk-font); }
+  .h { color: var(--mut); font-size: 13px; margin-top: 3px; }
+  .arr { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.07); flex: none;
+    transition: background .3s, transform .35s var(--ease-spring); }
+  .arr svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .lk:hover .arr { background: var(--c); transform: rotate(-45deg); }
+  .lk:hover .arr svg { stroke: #000; }
+
+  /* LivePix em destaque */
+  .pix { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 24px; text-decoration: none; color: var(--txt);
+    overflow: hidden; isolation: isolate; border: 1px solid rgba(50,188,173,.5); box-shadow: 0 10px 40px rgba(50,188,173,.22); transition: transform .35s var(--ease-spring); }
+  .pix:hover { transform: translateY(-3px); }
+  .pix::before { content: ""; position: absolute; inset: -40%; z-index: -2; background: conic-gradient(from 0deg, transparent 0 70%, rgba(50,188,173,.7) 80%, transparent 90%); animation: spin 4s linear infinite; }
+  .pix::after { content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: 23px; background: linear-gradient(135deg, rgba(14,34,31,.92), rgba(10,16,10,.92) 70%); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pix .pi { width: 54px; height: 54px; border-radius: 16px; background: #32bcad; display: grid; place-items: center; flex: none; box-shadow: 0 0 24px rgba(50,188,173,.6); }
+  .pix .pi svg { width: 30px; height: 30px; }
+  .pix .n { font-size: 19px; font-weight: 800; }
+  .pix .h { color: #b8d8d3; }
+  .pix .go { margin-left: auto; font: 800 13px/1 var(--mk-font); color: #04201c; background: #32bcad; padding: 10px 14px; border-radius: 999px; flex: none; }
+  .heart { position: absolute; pointer-events: none; font-size: 16px; color: #ff5c8a; opacity: 0; }
+
+  /* vídeo em destaque */
+  .vid { display: flex; gap: 14px; align-items: center; padding: 10px; border-radius: 22px; text-decoration: none; color: var(--txt);
+    background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: border-color .35s, box-shadow .35s, transform .35s var(--ease-spring); }
+  .vid:hover { border-color: rgba(255,45,45,.6); box-shadow: 0 12px 36px rgba(255,45,45,.22); transform: translateY(-3px); }
+  .vid .th { position: relative; width: 132px; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; flex: none; background: #111; }
+  .vid .th img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+  .vid:hover .th img { transform: scale(1.08); }
+  .vid .th i { position: absolute; inset: 0; margin: auto; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,45,45,.92); display: grid; place-items: center; box-shadow: 0 0 20px rgba(255,45,45,.6); }
+  .vid .th i svg { width: 18px; height: 18px; margin-left: 2px; }
+  .vid .k { font: 800 11px/1 var(--mk-font); letter-spacing: .12em; color: #ff6b6b; margin-bottom: 6px; text-transform: uppercase; }
+  .vid .n { font-size: 15.5px; line-height: 1.25; }
+
+  footer { margin-top: 34px; color: #6a716a; font-size: 12.5px; text-align: center; opacity: 0; }
+  .snd { position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+    background: rgba(0,0,0,.4); color: #fff; font-size: 16px; cursor: pointer; backdrop-filter: blur(10px); }
+  .hint { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5; color: #cfd5cf; font-size: 12px; white-space: nowrap;
+    padding: 8px 14px; border-radius: 999px; background: rgba(10,12,10,.8); border: 1px solid var(--line); backdrop-filter: blur(10px); pointer-events: none; transition: opacity .5s; }
+</style>
+</head>
+<body class="mk">
+<div class="bg"><video id="bgv" muted autoplay loop playsinline preload="auto"></video></div>
+<button class="snd" id="snd" aria-label="Ligar ou desligar o som">🔊</button>
+
+<main>
+  <div class="logo-wrap" id="logo"><img src="img/logo.png" alt="Barko19"></div>
+  <div class="hero-gap"></div>
+  <div class="tag" id="tag"></div>
+  <a class="live" id="live" target="_blank" rel="noopener"><i></i>AO VIVO AGORA NA KICK</a>
+  <nav class="links" id="links"></nav>
+  <footer id="foot">© Barko19</footer>
+</main>
+<div class="hint" id="hint">toque em qualquer lugar para ligar o som</div>
+
+<script src="icons.js"></script>
+<script src="kit/sound-kit.js"></script>
+<script src="kit/motion-kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ARR = '<span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+
+/* fundo: vertical no celular, horizontal no computador */
+const v = $('bgv'), horiz = innerWidth / innerHeight >= 1;
+v.poster = horiz ? 'img/fundo_h.jpg' : 'img/fundo_v.jpg';
+v.src = horiz ? 'img/fundo_h.mp4' : 'img/fundo_v.mp4';
+v.addEventListener('canplay', () => v.classList.add('ok'), { once: true });
+v.play().catch(() => {});
+addEventListener('scroll', () => document.documentElement.style.setProperty('--scroll', Math.min(scrollY / (innerHeight * .5), 1).toFixed(3)), { passive: true });
+
+/* som */
+if (localStorage.getItem('b19-mudo') === '1') { SFX.mute(true); $('snd').textContent = '🔇'; }
+$('snd').onclick = e => { e.stopPropagation(); const m = SFX.mute(); localStorage.setItem('b19-mudo', m ? '1' : '0'); $('snd').textContent = m ? '🔇' : '🔊'; };
+addEventListener('pointerdown', () => { $('hint').style.opacity = 0; v.play().catch(() => {}); }, { once: true });
+setTimeout(() => $('hint').style.opacity = 0, 6000);
+
+function cartao(it) {
+  const T = TIPOS[it.tipo] || TIPOS.link, a = document.createElement('a');
+  a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; a.dataset.press = ''; a.dataset.hoverSound = '';
+  if (it.tipo === 'livepix') {
+    a.className = 'pix';
+    a.innerHTML = `<span class="pi">${T.svg}</span><span><div class="n">${esc(it.titulo)}</div><div class="h">${esc(it.sub)}</div></span><span class="go">LivePix</span>`;
+    a.addEventListener('click', () => {
+      SFX.ding(); MK.burst(a.querySelector('.pi'), { color: '#32bcad', n: 12, r: 52, len: 16 });
+      for (let i = 0; i < 7; i++) {
+        const h = document.createElement('span'); h.className = 'heart'; h.textContent = '♥'; h.style.left = 30 + Math.random() * 60 + '%'; h.style.top = '60%'; a.append(h);
+        h.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'translateY(-30px) scale(1)', offset: .3 },
+          { opacity: 0, transform: `translate(${(Math.random() - .5) * 60}px,-90px) scale(.8) rotate(${(Math.random() - .5) * 60}deg)` }],
+          { duration: 1100 + Math.random() * 400, delay: i * 60, easing: MK.E.out }).finished.then(() => h.remove());
+      }
+    });
+  } else if (it.tipo === 'video') {
+    a.className = 'vid'; const id = ytId(it.url);
+    a.innerHTML = `<span class="th">${id ? `<img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : ''}<i>${T.svg}</i></span><span><div class="k">${esc(it.sub || 'Vídeo novo')}</div><div class="n">${esc(it.titulo)}</div></span>`;
+    a.addEventListener('click', () => { MK.burst(a.querySelector('.th i'), { color: '#ff2d2d', n: 10, r: 40, len: 12 }); SFX.whoosh(.25); });
+  } else {
+    a.className = 'lk'; a.style.setProperty('--c', T.cor);
+    a.innerHTML = `<span class="ico">${T.svg}</span><span><div class="n">${esc(it.titulo)}</div><div class="h">${esc(it.sub)}</div></span>${ARR}`;
+    a.addEventListener('click', () => { MK.burst(a.querySelector('.ico'), { color: T.cor, n: 10, r: 46, len: 14 }); SFX.whoosh(.25); });
+  }
+  return a;
+}
+
+function impacto() { SFX.thump(); MK.ring($('logo'), { size: 1.6 }); MK.burst($('logo'), { color: '#fff', n: 12, r: 140, len: 28 }); }
+$('logo').addEventListener('click', e => { MK.press($('logo'), e); impacto(); });
+
+(async function () {
+  let cfg;
+  try { cfg = await (await fetch('links.json?t=' + Date.now(), { cache: 'no-store' })).json(); }
+  catch (e) { cfg = { frase: '', itens: [] }; }
+  $('tag').textContent = cfg.frase || '';
+  const itens = (cfg.itens || []).filter(i => i.ativo !== false && /^https?:\/\//.test(i.url || ''));
+  itens.forEach(it => $('links').append(cartao(it)));
+  MK.bind();
+
+  // abertura: logo cai com impacto, frase palavra por palavra, cartões em cascata
+  const logo = $('logo'); logo.style.opacity = 1;
+  await logo.animate([{ transform: 'translateY(-40px) scale(1.6)', filter: 'blur(18px)', opacity: 0 },
+    { transform: 'translateY(0) scale(.94,1.04)', filter: 'blur(0)', opacity: 1, offset: .65 }, { transform: 'none', filter: 'blur(0)', opacity: 1 }],
+    { duration: 700, easing: MK.E.out, fill: 'both' }).finished;
+  impacto();
+  if (cfg.frase) await MK.words($('tag'), { gap: 90 });
+  const els = [...$('links').children]; els.forEach(e => e.style.opacity = 1);
+  await MK.stagger(els, { gap: 85, y: 30 });
+  $('foot').style.opacity = 1; MK.in($('foot'), { y: 10, blur: 6 });
+
+  // selo AO VIVO (a Kick libera a consulta para este site)
+  if (cfg.kick_ao_vivo) fetch('https://kick.com/api/v2/channels/' + encodeURIComponent(cfg.kick_ao_vivo)).then(r => r.json()).then(d => {
+    if (d && d.livestream && d.livestream.is_live) { const l = $('live'); l.href = 'https://kick.com/' + cfg.kick_ao_vivo; l.classList.add('on'); MK.in(l, { y: 0, scale: .8, sound: 'pop' }); }
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
