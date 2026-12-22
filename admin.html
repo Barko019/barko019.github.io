@@ -185,10 +185,20 @@ $('salvar').onclick = async () => {
     if (r.status === 403 || r.status === 404) throw new Error('A chave não tem permissão de gravar. No GitHub, edite a chave: repositório barko019.github.io e Contents = Read and write. Depois é só clicar em Salvar de novo.');
     if (!r.ok) throw new Error('GitHub respondeu ' + r.status);
     sha = (await r.json()).content.sha; sujo = false;
-    SFX.ding(); MK.burst($('salvar'), { n: 10, r: 60 }); toast('Salvo! O site atualiza em cerca de 1 minuto.');
-    $('st').textContent = 'Tudo salvo.';
+    SFX.pop(3); toast('Salvo! Publicando no site…'); $('st').textContent = 'Salvo. Publicando no site (leva uns 30 a 60 segundos)…';
+    aguardarNoAr(JSON.stringify(cfg));
   } catch (e) { $('salvar').disabled = false; $('st').textContent = 'Erro ao salvar.'; toast(e.message, true); }
 };
+/* confere o links.json público até ele ficar igual ao que foi salvo */
+async function aguardarNoAr(alvo) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < 4 * 60e3) {
+    await MK.wait(5000); if (sujo) return;
+    try { const no = await (await fetch('links.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      if (JSON.stringify(no) === alvo) { SFX.ding(); MK.burst($('salvar'), { n: 10, r: 60 }); toast('Já está no site! Atualize a página para ver.'); $('st').textContent = 'No ar ✓'; return; } } catch (e) {}
+  }
+  $('st').textContent = 'Salvo. O GitHub está demorando para publicar; confira o site em alguns minutos.';
+}
 addEventListener('beforeunload', e => { if (sujo) { e.preventDefault(); e.returnValue = ''; } });
 
 if (token) entrar(); else $('login').hidden = false;
