@@ -2,68 +2,14 @@
   "frase": "Lives de jogos variados e resenha diária",
   "kick_ao_vivo": "barko19",
   "itens": [
-    {
-      "tipo": "kick",
-      "titulo": "Kick",
-      "sub": "kick.com/barko19 · lives",
-      "url": "https://kick.com/barko19",
-      "ativo": true
-    },
-    {
-      "tipo": "livepix",
-      "titulo": "Mandar um PIX na live",
-      "sub": "Apoie o canal e apareça na tela",
-      "url": "https://livepix.gg/barko19",
-      "ativo": true
-    },
-    {
-      "tipo": "video",
-      "titulo": "Easter Egg de Vice City no GTA VI: como fazer!",
-      "sub": "VÍDEO NOVO",
-      "url": "https://youtu.be/9pzt_vJMu1k",
-      "ativo": true
-    },
-    {
-      "tipo": "twitch",
-      "titulo": "Twitch",
-      "sub": "twitch.tv/19barko · lives",
-      "url": "https://www.twitch.tv/19barko",
-      "ativo": true
-    },
-    {
-      "tipo": "discord",
-      "titulo": "Discord",
-      "sub": "Barko's server · comunidade",
-      "url": "https://discord.gg/tapKkZtsqk",
-      "ativo": true
-    },
-    {
-      "tipo": "gta",
-      "titulo": "Crew no GTA",
-      "sub": "Barkos no Asfalto · Social Club",
-      "url": "https://socialclub.rockstargames.com/crew/barkos_no_asfalto/hierarchy",
-      "ativo": true
-    },
-    {
-      "tipo": "youtube",
-      "titulo": "YouTube",
-      "sub": "@Barko19 · vídeos e cortes",
-      "url": "https://www.youtube.com/@Barko19",
-      "ativo": true
-    },
-    {
-      "tipo": "tiktok",
-      "titulo": "TikTok",
-      "sub": "@barkop.19 · cortes",
-      "url": "https://www.tiktok.com/@barkop.19",
-      "ativo": true
-    },
-    {
-      "tipo": "instagram",
-      "titulo": "Instagram",
-      "sub": "@19barko",
-      "url": "https://instagram.com/19barko",
-      "ativo": true
-    }
+    { "tipo": "livepix", "titulo": "Mandar um PIX na live", "sub": "Apoie o canal e apareça na tela", "url": "https://livepix.gg/barko19", "ativo": true },
+    { "tipo": "video", "titulo": "Easter Egg de Vice City no GTA VI: como fazer!", "sub": "VÍDEO NOVO", "url": "https://youtu.be/9pzt_vJMu1k", "ativo": true },
+    { "tipo": "kick", "titulo": "Kick", "sub": "kick.com/barko19 · lives", "url": "https://kick.com/barko19", "ativo": true },
+    { "tipo": "twitch", "titulo": "Twitch", "sub": "twitch.tv/19barko · lives", "url": "https://www.twitch.tv/19barko", "ativo": true },
+    { "tipo": "discord", "titulo": "Discord", "sub": "Barko's server · comunidade", "url": "https://discord.gg/tapKkZtsqk", "ativo": true },
+    { "tipo": "gta", "titulo": "Crew no GTA", "sub": "Barkos no Asfalto · Social Club", "url": "https://socialclub.rockstargames.com/crew/barkos_no_asfalto/hierarchy", "ativo": true },
+    { "tipo": "youtube", "titulo": "YouTube", "sub": "@Barko19 · vídeos e cortes", "url": "https://www.youtube.com/@Barko19", "ativo": true },
+    { "tipo": "tiktok", "titulo": "TikTok", "sub": "@barkop.19 · cortes", "url": "https://www.tiktok.com/@barkop.19", "ativo": true },
+    { "tipo": "instagram", "titulo": "Instagram", "sub": "@19barko", "url": "https://instagram.com/19barko", "ativo": true }
   ]
 }
