@@ -38,7 +38,9 @@
     env(g, t, a, peak, dur); s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + a + dur + 0.05);
   }
   const semi = n => Math.pow(2, n / 12);
-  const go = fn => (...a) => { if (!muted) try { fn(...a); } catch (e) {} };
+  /* só toca depois do 1º gesto do usuário (antes disso o navegador bloqueia e reclama no console) */
+  const ativo = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
+  const go = fn => (...a) => { if (!muted && ativo()) try { fn(...a); } catch (e) {} };
 
   window.SFX = {
     /* bolha curta; i sobe o tom (itens de lista em escada) */
